@@ -5,6 +5,8 @@ import Logo from "../Elements/Logo";
 import Input from "../Elements/Input";
 import Icon from "../Elements/Icon";
 import { ThemeContext } from "../../context/themeContext";
+import { AuthContext } from "../../context/authContext";
+import { logoutService } from "../../services/authService";
 
 const menu = [
 	{ id: 1, name: "Overview", icon: <Icon.Overview />, link: "/" },
@@ -27,6 +29,20 @@ const themes = [
 function MainLayout(props) {
 	const { children } = props;
 	const { theme, setTheme } = useContext(ThemeContext);
+	const { user, logout } = useContext(AuthContext);
+	console.log(user);
+
+	const handleLogout = async () => {
+		try {
+			await logoutService();
+			logout();
+		} catch (err) {
+			console.error(err);
+			if (err.status === 401) {
+				logout();
+			}
+		}
+	};
 
 	return (
 		<>
@@ -72,20 +88,20 @@ function MainLayout(props) {
 					</div>
 					{/* bagian bawah: logout + info user */}
 					<div>
-						<NavLink
-							to="/login"
-							className="flex bg-special-bg3 text-white px-4 py-3 rounded-md"
+						<div
+							onClick={handleLogout}
+							className="flex bg-special-bg3 text-white px-4 py-3 rounded-md cursor-pointer"
 						>
 							<div className="mx-auto sm:mx-0">
 								<Icon.Logout className="text-primary" />
 							</div>
 							<div className="ms-3 hidden sm:block">Logout</div>
-						</NavLink>
+						</div>
 						<div className="border my-10 border-b-special-bg"></div>
 						<div className="flex justify-between items-center">
 							<div>Avatar</div>
 							<div className="hidden sm:block">
-								Username
+								{user?.name}
 								<br />
 								View Profile
 							</div>
@@ -103,7 +119,7 @@ function MainLayout(props) {
 					<header className="bg-special-mainBg border-b border-gray-05">
 						<div className="flex justify-between items-center px-6 py-4">
 							<div className="flex items-center">
-								<div className="text-gray-02 font-bold mr-4">Username</div>
+								<div className="text-gray-02 font-bold mr-4">{user?.name}</div>
 								<div className="text-gray-02">May 19, 2023</div>
 							</div>
 							<div className="flex items-center">
