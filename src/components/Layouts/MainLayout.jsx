@@ -124,7 +124,7 @@ function MainLayout(props) {
 							</div>
 							<div className="flex items-center">
 								<NotificationsIcon
-									className="text-primary mr-4"
+									className="text-primary mr-4 animate-bounce"
 									sx={{ fontSize: 28 }}
 								/>
 								<div className="w-48">
