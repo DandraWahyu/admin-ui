@@ -1,43 +1,52 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import Card from "../Elements/Card";
+import DotsMobileStepper from "../Elements/DotsMobileStepper";
+import Icon from "../Elements/Icon";
 
 function CardBalance(props) {
   const { data } = props;
-  const totalBalance = data.reduce((total, item) => total + item.balance, 0);
 
   return (
     <>
       <Card
         title="Total Balance"
         desc={
-          <>
-            <div className="text-3xl font-bold">
-              ${totalBalance.toLocaleString()}
-            </div>
-            <div className="mt-4">
-              {data.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex justify-between items-center py-3 border-b border-gray-05 last:border-b-0"
-                >
-                  <div className="flex items-center">
-                    <div className="w-10 h-10 rounded-full bg-special-bg text-gray-02 flex place-content-center items-center">
-                      {item.logo}
-                    </div>
-                    <div className="ms-3">
-                      <div className="font-bold">{item.bankName}</div>
-                      <div className="text-xs text-gray-02">
-                        {item.accountType}
+          <DotsMobileStepper
+            data={data.map((item) => (
+              <div key={item.id} className="p-2">
+                <div className="flex justify-between">
+                  <div className="text-2xl font-bold">${item.balance}</div>
+                  <div>
+                    <Link to="/balance">All account</Link>
+                  </div>
+                </div>
+                <div className="border-b-1 border-gray-05 my-4"></div>
+                <div className="flex justify-between bg-primary text-white p-4 rounded-md">
+                  <div>
+                    Account Type
+                    <br />
+                    <span className="text-xl font-bold">
+                      {item.accountType}
+                    </span>
+                    <br />
+                    {item.accountNumber}
+                  </div>
+                  <div className="flex flex-col justify-between">
+                    <div className="ms-auto text-transparent">{item.logo}</div>
+                    <div className="flex">
+                      <span className="text-xl font-bold me-2">
+                        ${item.balance}
+                      </span>
+                      <div className="bg-white text-primary rounded-full">
+                        <Icon.ArrowUpRight width={18} height={18} />
                       </div>
                     </div>
                   </div>
-                  <div className="font-bold">
-                    ${item.balance.toLocaleString()}
-                  </div>
                 </div>
-              ))}
-            </div>
-          </>
+              </div>
+            ))}
+          />
         }
       />
     </>
