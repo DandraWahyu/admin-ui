@@ -1,4 +1,4 @@
-import OverviewSVG from "../../assets/icons/Overview.svg?react";
+import OverviewSVG from "../assets/icons/Overview.svg?react";
 
 const AtomIcon = {
   Overview: ({ size = 18, color = "currentColor", ...props }) => (

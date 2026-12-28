@@ -1,5 +1,5 @@
 import React from "react";
-import AtomCard from "../atoms/AtomCard";
+import AtomCard from "../../atoms/AtomCard";
 import AtomButton from "../atoms/AtomButton";
 import MoleculeFormField from "../molecules/MoleculeFormField";
 
