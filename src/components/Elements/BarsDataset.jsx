@@ -1,4 +1,6 @@
+import { useContext } from "react";
 import { BarChart } from "@mui/x-charts/BarChart";
+import { ThemeContext } from "../../context/themeContext";
 
 const chartSetting = {
   height: 300,
@@ -24,12 +26,17 @@ const chartSetting = {
 
 export default function BarsDataset(props) {
   const { dataset } = props;
+  const { theme: themeMode } = useContext(ThemeContext);
+
+  const series = dataset.series.map((item) =>
+    item.color === "#299D91" ? { ...item, color: themeMode.color } : item,
+  );
 
   return (
     <BarChart
       dataset={dataset.data}
       xAxis={[{ dataKey: dataset.dataKey, categoryGapRatio: 0.5 }]}
-      series={dataset.series}
+      series={series}
       {...chartSetting}
     />
   );
